@@ -1,0 +1,84 @@
+@page
+@model Calendario.Web.Pages.Dashboard.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h4 class="mb-4">Bom dia! Veja como está o escritório hoje.</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center border-danger h-100">
+            <div class="card-body">
+                <div class="fs-1 fw-bold text-danger">@Model.Resumo.VencemHoje</div>
+                <div class="text-muted">vencem <strong>hoje</strong></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-warning h-100">
+            <div class="card-body">
+                <div class="fs-1 fw-bold text-warning">@Model.Resumo.VencemProximos7Dias</div>
+                <div class="text-muted">nos próximos 7 dias</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-danger h-100">
+            <div class="card-body">
+                <div class="fs-1 fw-bold text-danger">@Model.Resumo.Atrasadas</div>
+                <div class="text-muted">atrasadas</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center border-success h-100">
+            <div class="card-body">
+                <div class="fs-1 fw-bold text-success">@Model.Resumo.EntreguesNoMes</div>
+                <div class="text-muted">entregues no mês</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-4">
+        <h6 class="text-danger">🔴 Vencem hoje</h6>
+        @if (Model.Resumo.ListaHoje.Count == 0)
+        {
+            <p class="text-muted">Nada vence hoje. 🎉</p>
+        }
+        else
+        {
+            <table class="table table-sm table-hover">
+                <partial name="_ListaPendencias" model="Model.Resumo.ListaHoje" />
+            </table>
+        }
+    </div>
+    <div class="col-lg-4">
+        <h6 class="text-warning">🟠 Próximos 7 dias</h6>
+        @if (Model.Resumo.ListaProximos7Dias.Count == 0)
+        {
+            <p class="text-muted">Nada vence nos próximos 7 dias.</p>
+        }
+        else
+        {
+            <table class="table table-sm table-hover">
+                <partial name="_ListaPendencias" model="Model.Resumo.ListaProximos7Dias" />
+            </table>
+        }
+    </div>
+    <div class="col-lg-4">
+        <h6 class="text-danger">⏰ Atrasadas</h6>
+        @if (Model.Resumo.ListaAtrasadas.Count == 0)
+        {
+            <p class="text-muted">Nenhuma pendência atrasada. 🎉</p>
+        }
+        else
+        {
+            <table class="table table-sm table-hover">
+                <partial name="_ListaPendencias" model="Model.Resumo.ListaAtrasadas" />
+            </table>
+        }
+    </div>
+</div>

@@ -10,6 +10,9 @@ public sealed class EntregaRepository(AppDbContext db, ICurrentTenant tenant) : 
     public Task<Entrega?> ObterPorIdAsync(Guid id, CancellationToken ct = default) =>
         db.Entregas.AsNoTracking().FirstOrDefaultAsync(e => e.Id == id, ct);
 
+    public Task<int> ContarEntreguesDesdeAsync(DateTime desde, CancellationToken ct = default) =>
+        db.Entregas.AsNoTracking().CountAsync(e => e.EntregueEm >= desde, ct);
+
     public void Adicionar(Entrega entrega)
     {
         db.Entry(entrega).Property("EscritorioId").CurrentValue = tenant.EscritorioId;

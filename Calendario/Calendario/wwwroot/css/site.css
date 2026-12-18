@@ -1,31 +1,268 @@
+/* ════════════════════════════════════════════════════════════════
+   TEMA ESCURO — Central de Obrigações
+   Paleta: azul (#3b82f6 / #58a6ff), preto azulado (#0a0e14), cinza (#8b98ab)
+   ════════════════════════════════════════════════════════════════ */
+
+:root {
+    --azul-primario: #3b82f6;
+    --azul-hover: #2563eb;
+    --azul-claro: #58a6ff;
+    --fundo: #0a0e14;
+    --superficie: #11161f;
+    --superficie-2: #161d29;
+    --borda: #1f2733;
+    --texto: #c9d4e3;
+    --texto-suave: #8b98ab;
+}
+
+/* Sobrescreve as variáveis do Bootstrap no modo escuro */
+[data-bs-theme=dark] {
+    --bs-body-bg: var(--fundo);
+    --bs-body-color: var(--texto);
+    --bs-body-color-rgb: 201, 212, 227;
+    --bs-emphasis-color: #e6edf7;
+    --bs-secondary-color: var(--texto-suave);
+    --bs-secondary-bg: var(--superficie);
+    --bs-tertiary-bg: var(--superficie-2);
+    --bs-border-color: var(--borda);
+    --bs-primary: var(--azul-primario);
+    --bs-primary-rgb: 59, 130, 246;
+    --bs-primary-text-emphasis: var(--azul-claro);
+    --bs-link-color: var(--azul-claro);
+    --bs-link-hover-color: var(--azul-primario);
+    --bs-card-bg: var(--superficie);
+    --bs-card-border-color: var(--borda);
+    --bs-heading-color: #e6edf7;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html { font-size: 16px; }
 }
 
 body {
-  margin-bottom: 60px;
+    background: var(--fundo);
+    color: var(--texto);
+    margin-bottom: 70px;
+    min-height: 100vh;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+a { color: var(--azul-claro); }
+a:hover { color: var(--azul-primario); }
+
+/* ── Navbar ─────────────────────────────────────────────────────── */
+.app-navbar {
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .45);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.app-navbar .navbar-brand {
+    color: var(--azul-claro);
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.app-navbar .navbar-brand:hover { color: var(--azul-primario); }
+
+.app-navbar .nav-link {
+    color: var(--texto-suave);
+    border-radius: .375rem;
+    padding: .35rem .75rem;
+    transition: color .15s, background .15s;
+}
+
+.app-navbar .nav-link:hover {
+    color: var(--azul-claro);
+    background: var(--superficie-2);
+}
+
+.navbar-toggler { border-color: var(--borda); }
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%238b98ab' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ── Cards / superfícies ─────────────────────────────────────────── */
+.card {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: .6rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+}
+
+.card-header {
+    background: var(--superficie-2);
+    border-bottom: 1px solid var(--borda);
+    color: #e6edf7;
+}
+
+/* ── Tabelas ─────────────────────────────────────────────────────── */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--texto);
+    --bs-table-border-color: var(--borda);
+    --bs-table-hover-bg: var(--superficie-2);
+    --bs-table-hover-color: #e6edf7;
+}
+
+.table > :not(caption) > * > * {
+    background-color: transparent;
+    color: var(--texto);
+}
+
+.table thead th {
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    font-size: .78rem;
+    letter-spacing: .5px;
+    border-bottom: 1px solid var(--borda) !important;
+}
+
+/* ── Formulários ────────────────────────────────────────────────── */
+.form-control, .form-select {
+    background: var(--superficie-2);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+}
+
+.form-control::placeholder { color: #5c6a80; }
+
+.form-control:focus, .form-select:focus {
+    background: var(--superficie-2);
+    color: #e6edf7;
+    border-color: var(--azul-primario);
+    box-shadow: 0 0 0 .25rem rgba(59, 130, 246, .25);
+}
+
+.form-label { color: #e6edf7; }
+.form-text { color: var(--texto-suave); }
+
+/* ── Botões ─────────────────────────────────────────────────────── */
+.btn-primary {
+    --bs-btn-bg: var(--azul-primario);
+    --bs-btn-border-color: var(--azul-primario);
+    --bs-btn-hover-bg: var(--azul-hover);
+    --bs-btn-hover-border-color: var(--azul-hover);
+    --bs-btn-active-bg: #1d4ed8;
+    --bs-btn-active-border-color: #1d4ed8;
+    --bs-btn-disabled-bg: #1e3a5f;
+    --bs-btn-disabled-border-color: #1e3a5f;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--azul-claro);
+    --bs-btn-border-color: var(--azul-primario);
+    --bs-btn-hover-bg: rgba(59, 130, 246, .15);
+    --bs-btn-hover-color: var(--azul-claro);
+    --bs-btn-hover-border-color: var(--azul-claro);
+    --bs-btn-active-bg: var(--azul-primario);
+    --bs-btn-active-border-color: var(--azul-primario);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--texto-suave);
+    --bs-btn-border-color: var(--borda);
+    --bs-btn-hover-bg: var(--superficie-2);
+    --bs-btn-hover-color: #e6edf7;
+    --bs-btn-hover-border-color: var(--texto-suave);
+}
+
+.btn-link { color: var(--azul-claro); }
+.btn-link:hover { color: var(--azul-primario); }
+
+.btn:focus, .btn:active:focus {
+    box-shadow: 0 0 0 .25rem rgba(59, 130, 246, .3);
+}
+
+/* ── Badges e alertas ────────────────────────────────────────────── */
+.badge { font-weight: 600; }
+
+.alert {
+    border-radius: .5rem;
+    border: 1px solid var(--borda);
+}
+
+.alert-success {
+    background: rgba(34, 197, 94, .12);
+    border-color: rgba(34, 197, 94, .4);
+    color: #4ade80;
+}
+
+.alert-warning {
+    background: rgba(250, 204, 21, .1);
+    border-color: rgba(250, 204, 21, .35);
+    color: #facc15;
+}
+
+.alert-info {
+    background: rgba(59, 130, 246, .12);
+    border-color: rgba(59, 130, 246, .4);
+    color: var(--azul-claro);
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, .12);
+    border-color: rgba(239, 68, 68, .4);
+    color: #f87171;
+}
+
+.validation-summary-errors { color: #f87171; }
+.text-danger { color: #f87171 !important; }
+
+/* ── Blocos de código / exemplos ─────────────────────────────────── */
+.code-block {
+    background: var(--superficie-2);
+    border: 1px solid var(--borda);
+    color: var(--azul-claro);
+    border-radius: .4rem;
+}
+
+/* ── Rodapé ──────────────────────────────────────────────────────── */
+footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    padding-top: 1rem;
+    background: var(--superficie);
+    border-top: 1px solid var(--borda);
+    color: var(--texto-suave);
+}
+
+/* ── Landing ────────────────────────────────────────────────────── */
+.hero {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse 60% 40% at 50% -10%, rgba(59, 130, 246, .18), transparent),
+        var(--fundo);
+}
+
+.hero h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #e6edf7;
+}
+
+.hero h1 span { color: var(--azul-claro); }
+.hero p { color: var(--texto-suave); font-size: 1.1rem; }
+
+/* ── Validação de formulários flutuantes (herança do template) ──── */
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
 }

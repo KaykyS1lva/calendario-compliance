@@ -1,0 +1,52 @@
+@page
+@model Calendario.Web.Pages.Configuracoes.IndexModel
+@{
+    ViewData["Title"] = "Configurações";
+}
+
+<h4 class="mb-3">Configurações do escritório</h4>
+
+@if (TempData["Mensagem"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header fw-semibold">Alertas</div>
+            <div class="card-body">
+                <form method="post" asp-page-handler="SalvarAlerta">
+                    <div class="mb-3">
+                        <label class="form-label">Nome do escritório</label>
+                        <input asp-for="NomeEscritorio" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Alertar quantos dias antes do prazo?</label>
+                        <input asp-for="DiasAntecipacao" type="number" min="1" max="30" class="form-control" />
+                        <div class="form-text">
+                            O digest diário (enviado às 07:00 para os donos) lista as pendências
+                            que vencem dentro desta janela.
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header fw-semibold">Digest de teste</div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Gera o digest de agora e envia para o seu e-mail
+                    (<strong>@Model.EmailUsuario</strong>) — útil para validar a configuração SMTP.
+                </p>
+                <form method="post" asp-page-handler="TestarDigest">
+                    <button type="submit" class="btn btn-outline-primary">Enviar digest de teste</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

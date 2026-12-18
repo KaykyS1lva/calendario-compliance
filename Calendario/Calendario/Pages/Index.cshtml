@@ -1,10 +1,19 @@
-﻿@page
-@model IndexModel
+@page
+@model Calendario.Web.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Início";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero">
+    <div>
+        <h1>📅 Central de <span>Obrigações</span></h1>
+        <p class="mb-4">
+            Calcule prazos, alerte antes e prove a entrega.<br />
+            A planilha de compliance do seu escritório — turbinada.
+        </p>
+        <div class="d-flex gap-2 justify-content-center">
+            <a asp-page="/Account/Login" class="btn btn-primary btn-lg px-4">Entrar</a>
+            <a asp-page="/Account/Registrar" class="btn btn-outline-primary btn-lg px-4">Criar escritório</a>
+        </div>
+    </div>
 </div>

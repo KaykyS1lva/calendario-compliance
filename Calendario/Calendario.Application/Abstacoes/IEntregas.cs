@@ -8,6 +8,9 @@ public interface IUsuarioAtual
     Guid Id { get; }
     string Nome { get; }
 
+    /// <summary>E-mail do usuário (destinatário do digest de teste).</summary>
+    string Email { get; }
+
     /// <summary>Regra #5: reabertura de entrega é exclusiva do dono.</summary>
     bool EhDono { get; }
 }
@@ -25,6 +28,9 @@ public interface IComprovanteStorage
 public interface IEntregaRepository
 {
     Task<Entrega?> ObterPorIdAsync(Guid id, CancellationToken ct = default);
+
+    /// <summary>Entregas registradas a partir de uma data (dashboard: 'entregues no mês').</summary>
+    Task<int> ContarEntreguesDesdeAsync(DateTime desde, CancellationToken ct = default);
 
     void Adicionar(Entrega entrega);
 }

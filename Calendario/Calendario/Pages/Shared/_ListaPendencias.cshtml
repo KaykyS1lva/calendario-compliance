@@ -1,0 +1,12 @@
+@model IReadOnlyList<Calendario.Application.Pendencias.PendenciaDto>
+@foreach (var p in Model)
+{
+    <tr>
+        <td>@p.ClienteRazaoSocial</td>
+        <td class="font-monospace">@p.TipoCodigo</td>
+        <td>@p.Prazo.ToString("dd/MM")</td>
+        <td>
+            <a asp-page="/Pendencias/Detalhe" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Ver</a>
+        </td>
+    </tr>
+}

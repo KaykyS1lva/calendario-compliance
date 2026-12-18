@@ -1,6 +1,8 @@
 using Calendario.Application.Abstacoes;
+using Calendario.Application.Alertas;
 using Calendario.Application.Clientes;
 using Calendario.Application.Clientes.Importacao;
+using Calendario.Application.Dashboard;
 using Calendario.Application.Escritorios;
 using Calendario.Application.Entregas;
 using Calendario.Application.Pendencias;
@@ -24,6 +26,8 @@ public static class InjecaoDependencia
         services.AddScoped<MarcarEntregaHandler>();
         services.AddScoped<ReabrirEntregaHandler>();
         services.AddScoped<ObterDetalhePendenciaHandler>();
+        services.AddScoped<ObterResumoDashboardHandler>();
+        services.AddScoped<GerarDigestAlertaHandler>();
         services.AddValidatorsFromAssemblyContaining<CadastrarClienteHandler>();
         return services;
     }

@@ -36,7 +36,7 @@ public class LoginModel(SignInManager<Infrastructure.Identidade.ApplicationUser>
             Input.Email, Input.Senha, isPersistent: true, lockoutOnFailure: true);
 
         if (resultado.Succeeded)
-            return LocalRedirect(returnUrl ?? "/");
+            return LocalRedirect(returnUrl ?? "/Dashboard");
 
         ModelState.AddModelError(string.Empty,
             resultado.IsLockedOut

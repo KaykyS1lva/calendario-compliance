@@ -10,6 +10,9 @@ public sealed class EntregaRepositoryFake : IEntregaRepository
     public Task<Entrega?> ObterPorIdAsync(Guid id, CancellationToken ct = default) =>
         Task.FromResult(Dados.FirstOrDefault(e => e.Id == id));
 
+    public Task<int> ContarEntreguesDesdeAsync(DateTime desde, CancellationToken ct = default) =>
+        Task.FromResult(Dados.Count(e => e.EntregueEm >= desde));
+
     public void Adicionar(Entrega entrega) => Dados.Add(entrega);
 }
 
@@ -29,6 +32,7 @@ public sealed class UsuarioAtualFake : IUsuarioAtual
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Nome { get; set; } = "Maria Auxiliar";
+    public string Email { get; set; } = "maria@exemplo.com.br";
     public bool EhDono { get; set; }
 }
 
