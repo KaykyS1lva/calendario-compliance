@@ -79,6 +79,6 @@ public class RegistrarModel(
         await transacao.CommitAsync();
 
         await signInManager.SignInAsync(usuario, isPersistent: true);
-        return RedirectToPage("/Clientes/Index");
+        return RedirectToPage("/Dashboard/Index");
     }
 }

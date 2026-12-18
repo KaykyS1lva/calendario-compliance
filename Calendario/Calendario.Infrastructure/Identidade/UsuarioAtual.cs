@@ -19,6 +19,9 @@ public sealed class UsuarioAtual(IHttpContextAccessor accessor) : IUsuarioAtual
     public string Nome =>
         accessor.HttpContext?.User.Identity?.Name ?? "—";
 
+    public string Email =>
+        accessor.HttpContext?.User.FindFirst(ClaimTypes.Email)?.Value ?? Nome;
+
     public bool EhDono =>
         accessor.HttpContext?.User.IsInRole("Dono") ?? false;
 }

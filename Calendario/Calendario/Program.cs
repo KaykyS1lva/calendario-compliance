@@ -12,7 +12,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(
     builder.Configuration.GetConnectionString("Default")
-    ?? "Server=(localdb)\\mssqllocaldb;Database=CalendarioDb;Trusted_Connection=True;MultipleActiveResultSets=true");
+    ?? "Server=(localdb)\\mssqllocaldb;Database=CalendarioDb;Trusted_Connection=True;MultipleActiveResultSets=true",
+    builder.Configuration);
 
 // Auth: cookie + papéis (Dono / Auxiliar)
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
