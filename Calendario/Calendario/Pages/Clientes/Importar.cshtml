@@ -1,0 +1,61 @@
+@page
+@model Calendario.Web.Pages.Clientes.ImportarModel
+@{
+    ViewData["Title"] = "Importar clientes (CSV)";
+}
+
+<h4 class="mb-3">Importar clientes via CSV</h4>
+<div asp-validation-summary="All" class="text-danger"></div>
+
+@if (Model.Resultado is { } r)
+{
+    <div class="alert @(r.Sucesso ? "alert-success" : "alert-warning")">
+        <strong>@r.Importados</strong> de @r.TotalLinhas clientes importados.
+        @if (r.Erros.Count > 0)
+        {
+            <text>@r.Erros.Count linha(s) com erro:</text>
+        }
+    </div>
+
+    @if (r.Erros.Count > 0)
+    {
+        <table class="table table-sm table-striped">
+            <thead>
+                <tr><th>Linha</th><th>Conteúdo</th><th>Motivo</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var erro in r.Erros)
+            {
+                <tr>
+                    <td>@erro.Linha</td>
+                    <td class="font-monospace small">@erro.Conteudo</td>
+                    <td class="text-danger">@erro.Motivo</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        <hr />
+    }
+}
+
+<div class="card">
+    <div class="card-body">
+        <p class="text-muted">
+            Formato esperado (delimitador <code>;</code>):
+        </p>
+        <pre class="bg-light p-2 rounded small">RazaoSocial;Cnpj;Regime;CNAE
+Padaria Pão Nosso LTDA;11.222.333/0001-81;Simples;1091-1/00</pre>
+        <p class="text-muted">
+            A coluna <strong>CNAE</strong> é opcional. Linhas com erro são
+            reportadas abaixo — o restante do arquivo é importado normalmente.
+        </p>
+        <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <input asp-for="Arquivo" type="file" accept=".csv" class="form-control" />
+                <span asp-validation-for="Arquivo" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Importar</button>
+            <a asp-page="Index" class="btn btn-link">Cancelar</a>
+        </form>
+    </div>
+</div>

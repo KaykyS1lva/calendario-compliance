@@ -1,0 +1,22 @@
+@using System.Security.Claims
+@inject Microsoft.AspNetCore.Identity.SignInManager<Calendario.Infrastructure.Identidade.ApplicationUser> SignInManager
+
+<ul class="navbar-nav">
+@if (SignInManager.IsSignedIn(User))
+{
+    <li class="nav-item">
+        <span class="nav-link text-dark">@User.Identity?.Name</span>
+    </li>
+    <li class="nav-item">
+        <form asp-page="/Account/Login" asp-page-handler="Logout" method="post" class="d-inline">
+            <button type="submit" class="nav-link btn btn-link text-dark">Sair</button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark" asp-page="/Account/Login">Entrar</a>
+    </li>
+}
+</ul>

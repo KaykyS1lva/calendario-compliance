@@ -1,0 +1,62 @@
+@page
+@model Calendario.Web.Pages.Clientes.IndexModel
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Clientes (@Model.Clientes.Count)</h4>
+    <div>
+        <a asp-page="Importar" class="btn btn-outline-primary me-2">Importar CSV</a>
+        <a asp-page="Criar" class="btn btn-primary">Novo cliente</a>
+    </div>
+</div>
+
+@if (TempData["Sucesso"] is string msg)
+{
+    <div class="alert alert-success">@msg</div>
+}
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Razão social</th>
+            <th>CNPJ</th>
+            <th>Regime</th>
+            <th>CNAE</th>
+            <th>Situação</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var cliente in Model.Clientes)
+    {
+        <tr>
+            <td>@cliente.RazaoSocial</td>
+            <td class="font-monospace">@cliente.Cnpj</td>
+            <td>@Html.DisplayFor(_ => cliente.Regime)</td>
+            <td>@(cliente.Cnae ?? "—")</td>
+            <td>
+                @if (cliente.Ativo)
+                {
+                    <span class="badge bg-success">Ativo</span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Inativo</span>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (Model.Clientes.Count == 0)
+{
+    <div class="text-center text-muted py-5">
+        <p>Nenhum cliente cadastrado ainda.</p>
+        <p>
+            Importe sua planilha em <a asp-page="Importar">Importar CSV</a>
+            ou cadastre <a asp-page="Criar">manualmente</a>.
+        </p>
+    </div>
+}

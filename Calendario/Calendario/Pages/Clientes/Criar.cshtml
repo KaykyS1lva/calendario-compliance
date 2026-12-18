@@ -1,0 +1,41 @@
+@page
+@model Calendario.Web.Pages.Clientes.CriarModel
+@{
+    ViewData["Title"] = "Novo cliente";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h4 class="mb-3">Novo cliente</h4>
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Input.RazaoSocial" class="form-label"></label>
+                <input asp-for="Input.RazaoSocial" class="form-control" />
+                <span asp-validation-for="Input.RazaoSocial" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Cnpj" class="form-label"></label>
+                <input asp-for="Input.Cnpj" class="form-control" placeholder="00.000.000/0000-00" />
+                <span asp-validation-for="Input.Cnpj" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Regime" class="form-label"></label>
+                <select asp-for="Input.Regime" class="form-select">
+                    <option value="">Selecione…</option>
+                    <option value="Simples">Simples Nacional</option>
+                    <option value="Presumido">Lucro Presumido</option>
+                    <option value="Real">Lucro Real</option>
+                </select>
+                <span asp-validation-for="Input.Regime" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Cnae" class="form-label"></label>
+                <input asp-for="Input.Cnae" class="form-control" placeholder="0000-0/00 (opcional)" />
+                <span asp-validation-for="Input.Cnae" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-page="Index" class="btn btn-link">Cancelar</a>
+        </form>
+    </div>
+</div>

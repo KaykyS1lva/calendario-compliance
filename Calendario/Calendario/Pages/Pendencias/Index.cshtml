@@ -1,0 +1,113 @@
+@page
+@model Calendario.Web.Pages.Pendencias.IndexModel
+@{
+    ViewData["Title"] = "Pendências";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Pendências (@Model.Pendencias.Count)</h4>
+    @if (User.IsInRole("Dono"))
+    {
+        <form method="post" asp-page-handler="Gerar" class="d-inline">
+            <input type="hidden" name="Ano" value="@Model.Ano" />
+            <input type="hidden" name="Mes" value="@Model.Mes" />
+            <button type="submit" class="btn btn-outline-primary"
+                    title="Materializa as pendências da competência selecionada (idempotente)">
+                Gerar pendências de @($"{Model.Ano:D4}-{Model.Mes:D2}")
+            </button>
+        </form>
+    }
+</div>
+
+@if (TempData["Geracao"] is string geracao)
+{
+    <div class="alert alert-info">@geracao</div>
+}
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="Ano" class="form-select" asp-for="Ano">
+            @for (var a = DateTime.UtcNow.Year - 1; a <= DateTime.UtcNow.Year + 1; a++)
+            {
+                <option value="@a">@a</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="Mes" class="form-select" asp-for="Mes">
+            @for (var m = 1; m <= 12; m++)
+            {
+                <option value="@m">@($"{m:D2}")</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="ClienteId" class="form-select" asp-for="ClienteId">
+            <option value="">Todos os clientes</option>
+            @foreach (var cliente in Model.Clientes)
+            {
+                <option value="@cliente.Id">@cliente.RazaoSocial</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <select name="Status" class="form-select" asp-for="Status">
+            <option value="">Todos os status</option>
+            <option value="Atrasada">Atrasadas</option>
+            <option value="Pendente">Pendentes</option>
+            <option value="EmAndamento">Em andamento</option>
+            <option value="Entregue">Entregues</option>
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-secondary">Filtrar</button>
+    </div>
+</form>
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Obrigação</th>
+            <th>Competência</th>
+            <th>Prazo</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model.Pendencias)
+    {
+        <tr class="@(p.Atrasada ? "table-danger" : "")">
+            <td>@p.ClienteRazaoSocial</td>
+            <td class="font-monospace">@p.TipoCodigo</td>
+            <td>@p.Competencia</td>
+            <td>@p.Prazo.ToString("dd/MM/yyyy")</td>
+            <td>
+                @if (p.Atrasada)
+                {
+                    <span class="badge bg-danger">Atrasada</span>
+                }
+                else
+                {
+                    <span class="badge @Model.BadgeStatus(p.Status)">@Model.TextoStatus(p.Status)</span>
+                }
+            </td>
+            <td>
+                <a asp-page="Detalhe" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Detalhe</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (Model.Pendencias.Count == 0)
+{
+    <div class="text-center text-muted py-5">
+        <p>Nenhuma pendência para os filtros selecionados.</p>
+        @if (User.IsInRole("Dono"))
+        {
+            <p>Use o botão <strong>Gerar pendências</strong> para materializar a competência.</p>
+        }
+    </div>
+}

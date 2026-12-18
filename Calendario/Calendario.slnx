@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Calendario.Application.Tests/Calendario.Application.Tests.csproj" />
+  <Project Path="Calendario.Application/Calendario.Application.csproj" />
+  <Project Path="Calendario.Domain.Tests/Calendario.Domain.Tests.csproj" />
+  <Project Path="Calendario.Domain/Calendario.Domain.csproj" />
+  <Project Path="Calendario.Infrastructure/Calendario.Infrastructure.csproj" />
+  <Project Path="Calendario/Calendario.csproj" />
+</Solution>

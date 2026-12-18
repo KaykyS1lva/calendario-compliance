@@ -1,0 +1,47 @@
+@page
+@model Calendario.Web.Pages.Account.RegistrarModel
+@{
+    ViewData["Title"] = "Criar escritório";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm mt-5">
+            <div class="card-body p-4">
+                <h4 class="card-title">Primeiro acesso</h4>
+                <p class="text-muted">
+                    Crie o escritório contábil. Você será o <strong>dono</strong> e poderá
+                    cadastrar auxiliares depois.
+                </p>
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Input.NomeEscritorio" class="form-label"></label>
+                        <input asp-for="Input.NomeEscritorio" class="form-control" />
+                        <span asp-validation-for="Input.NomeEscritorio" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label"></label>
+                        <input asp-for="Input.Email" class="form-control" />
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.Senha" class="form-label"></label>
+                        <input asp-for="Input.Senha" class="form-control" type="password" />
+                        <span asp-validation-for="Input.Senha" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.ConfirmarSenha" class="form-label"></label>
+                        <input asp-for="Input.ConfirmarSenha" class="form-control" type="password" />
+                        <span asp-validation-for="Input.ConfirmarSenha" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Criar escritório</button>
+                </form>
+                <hr />
+                <p class="mb-0 text-center">
+                    Já tem conta? <a asp-page="/Account/Login">Entrar</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

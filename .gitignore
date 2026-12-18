@@ -1,0 +1,35 @@
+# Build
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+
+# Testes
+TestResults/
+*.coverage
+*.trx
+
+# NuGet
+*.nupkg
+packages/
+
+# Comprovantes enviados (file storage local — NÃO versionar dados de clientes)
+App_Data/
+
+# Logs
+*.log
+logs/
+
+# Sistema
+.DS_Store
+Thumbs.db

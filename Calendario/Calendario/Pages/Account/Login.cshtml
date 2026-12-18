@@ -1,0 +1,33 @@
+@page
+@model Calendario.Web.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Entrar";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm mt-5">
+            <div class="card-body p-4">
+                <h4 class="card-title mb-3">Central de Obrigações</h4>
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Input.Email" class="form-label"></label>
+                        <input asp-for="Input.Email" class="form-control" />
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Input.Senha" class="form-label"></label>
+                        <input asp-for="Input.Senha" class="form-control" type="password" />
+                        <span asp-validation-for="Input.Senha" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                </form>
+                <hr />
+                <p class="mb-0 text-center">
+                    Primeiro acesso? <a asp-page="/Account/Registrar">Criar escritório</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
